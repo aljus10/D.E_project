@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DE Ground Zero: Non-Exact Differential Equations</title>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-icon">∂</span>
+        <div>
+          <p class="eyebrow">Differential Equations</p>
+          <h1>Non-Exact DE: Play & Learn</h1>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div>
+          <span class="small-label">Rank</span>
+          <strong id="rankLabel">Rookie Solver</strong>
+        </div>
+        <div>
+          <span class="small-label">XP</span>
+          <strong id="xpLabel">0</strong>
+        </div>
+        <button id="resetBtn" class="ghost-btn" title="Clear saved progress">Reset</button>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="pill">Non-Exact Differential Equations • Integrating Factor • Exam Practice</p>
+        <h2>Master non-exact equations like a game.</h2>
+        <p>
+          This version focuses on non-exact differential equations. Read the idea, unlock examples,
+          answer practice problems, use hints, and fight the mixed “boss” round.
+        </p>
+        <div class="hero-actions">
+          <a href="#levels" class="primary-btn">Start Levels</a>
+          <a href="#practice" class="secondary-btn">Jump to Practice</a>
+        </div>
+      </div>
+
+      <div class="formula-board">
+        <p class="small-label">Main blueprint</p>
+        <div class="formula">$$M(x,y)dx + N(x,y)dy = 0$$</div>
+        <div class="board-note">
+          <strong>Rule:</strong> $M$ is beside $dx$. $N$ is beside $dy$.
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="stats-panel" aria-label="progress">
+      <div>
+        <span class="small-label">Course progress</span>
+        <div class="progress-track"><div id="courseProgress" class="progress-fill"></div></div>
+      </div>
+      <div class="stat-box">
+        <span class="small-label">Solved</span>
+        <strong id="solvedLabel">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="small-label">Streak</span>
+        <strong id="streakLabel">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="small-label">Hints used</span>
+        <strong id="hintLabel">0</strong>
+      </div>
+    </section>
+
+    <section id="levels" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Learning Map</p>
+        <h2>Unlock the Levels</h2>
+        <p>Each level has a clear skill. Finish practice questions to gain XP.</p>
+      </div>
+
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+
+    <section class="section split">
+      <div class="lesson-card">
+        <div class="section-heading compact">
+          <p class="eyebrow">Step-by-step</p>
+          <h2 id="lessonTitle">Level Lesson</h2>
+        </div>
+
+        <div id="lessonContent" class="lesson-content"></div>
+      </div>
+
+      <aside class="cheatsheet">
+        <p class="eyebrow">Cheat Sheet</p>
+        <h3>Exactness Routine</h3>
+        <ol>
+          <li>Rewrite into $Mdx + Ndy = 0$.</li>
+          <li>Find $M$ and $N$.</li>
+          <li>Compute $\frac{\partial M}{\partial y}$ and $\frac{\partial N}{\partial x}$.</li>
+          <li>If equal, exact. If not, try fixer formulas.</li>
+        </ol>
+
+        <div class="mini-formulas">
+          <div>
+            <span>X-check</span>
+            $$\frac{1}{N}\left(M_y-N_x\right) = f(x)$$
+          </div>
+          <div>
+            <span>Y-check</span>
+            $$\frac{1}{M}\left(N_x-M_y\right) = g(y)$$
+          </div>
+          <div>
+            <span>Multiplier</span>
+            $$\phi = e^{\int f(x)dx}\quad \text{or}\quad e^{\int g(y)dy}$$
+          </div>
+        </div>
+
+        <div class="micro-helper">
+          <p class="eyebrow">Mini Explainer</p>
+          <h3>Confused by a small rule?</h3>
+          <p>Click one. It gives the simple reason, not a long lecture.</p>
+          <div class="micro-buttons">
+            <button data-explain="factoring">Factoring</button>
+            <button data-explain="canceling">Canceling</button>
+            <button data-explain="negative">Negative sign</button>
+            <button data-explain="constant">Treat as constant</button>
+            <button data-explain="formula1">Why Formula 1?</button>
+            <button data-explain="multiplier">Multiplier</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Slow-Motion Examples</p>
+        <h2>Guided Examples</h2>
+        <p>Click “next step” and watch the solution reveal like a walkthrough.</p>
+      </div>
+
+      <div class="tabs" id="exampleTabs"></div>
+      <div id="exampleViewer" class="example-viewer"></div>
+    </section>
+
+    <section id="practice" class="section practice-shell">
+      <div class="practice-head">
+        <div>
+          <p class="eyebrow">Active Recall</p>
+          <h2>Practice Arena</h2>
+          <p>Choose a level, answer the question, and earn XP. Use exact simple text like <code>3x+2y</code>, <code>1/x</code>, or <code>x</code>. If a small step is unclear, press <strong>Explain Slowly</strong>.</p>
+        </div>
+
+        <div class="practice-controls">
+          <label for="levelSelect">Level</label>
+          <select id="levelSelect"></select>
+          <button id="newQuestionBtn" class="primary-btn small">New Question</button>
+        </div>
+      </div>
+
+      <div class="practice-card">
+        <div class="practice-meta">
+          <span id="practiceLevelTag" class="tag">Level 1</span>
+          <span id="questionCounter" class="muted">Question</span>
+        </div>
+
+        <h3 id="questionTitle">Question title</h3>
+        <div id="questionEquation" class="question-equation"></div>
+        <p id="questionPrompt" class="question-prompt"></p>
+
+        <div id="answerArea" class="answer-area"></div>
+
+        <div class="button-row">
+          <button id="checkAnswerBtn" class="primary-btn">Check Answer</button>
+          <button id="hintBtn" class="secondary-btn">Hint</button>
+          <button id="explainSlowBtn" class="secondary-btn">Explain Slowly</button>
+          <button id="solutionBtn" class="ghost-btn">Show Solution</button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <section class="section boss-section">
+      <div class="boss-copy">
+        <p class="eyebrow">Final Round</p>
+        <h2>Boss Fight: Mixed Exam Mode</h2>
+        <p>
+          This mode chooses random questions from all levels. Use it when you want
+          exam-style practice after learning the basics.
+        </p>
+      </div>
+      <button id="bossBtn" class="boss-btn">Start Boss Fight</button>
+    </section>
+  </main>
+
+  <div id="explainModal" class="explain-modal hidden" role="dialog" aria-modal="true" aria-labelledby="explainTitle">
+    <div class="explain-backdrop" data-close-explain></div>
+    <article class="explain-panel">
+      <button class="explain-close" data-close-explain aria-label="Close explanation">×</button>
+      <p class="eyebrow">Mini Explainer</p>
+      <h2 id="explainTitle">Small rule</h2>
+      <div id="explainBody" class="explain-body"></div>
+      <div class="explain-actions">
+        <button class="secondary-btn small" data-close-explain>Okay, I get it</button>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>Module 1: Non-Exact Differential Equations. Built for mechanical understanding: identify, test, fix, repeat.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
